@@ -1,0 +1,48 @@
+{% extends 'accounts/main_template.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<div class="row">
+	<div class="col-md-6">
+		<div class="card card-body">
+			{% if action == 'create' %}
+				<h3>Create Order</h3>
+			{% elif action == 'update' %}
+				<h3>Update Order</h3>
+			{% endif %}
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-md-6">
+		<div class="card card-body">
+			<form action="" method="POST">
+				{% csrf_token %}
+				
+				{# ✅ درست - مدیریت فرمست #}
+				{{ formset.management_form }}
+				
+				{# حلقه روی هر فرم در فرمست #}
+				{% for form in formset %}
+					<div class="formset-item">
+						<h4>سفارش {{ forloop.counter }}</h4>
+						{% for field in form %}
+							<div class="form-group">
+								<label>{{ field.label }}</label>
+								{{ field|add_class:'form-control' }}
+							</div>
+						{% endfor %}
+						<hr>
+					</div>
+				{% endfor %}
+				
+				<input type="submit" class="btn btn-info" value="ذخیره">
+			</form>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

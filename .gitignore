@@ -1,0 +1,23 @@
+# Python
+*.pyc
+__pycache__/
+
+# Django database
+db.sqlite3
+
+# Environment variables
+.env
+
+# Media files 
+media/
+
+# Migrations cache
+*/migrations/__pycache__/
+
+# VSCode / PyCharm settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
